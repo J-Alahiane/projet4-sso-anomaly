@@ -7,9 +7,9 @@ behavioural profile per session, to be scored by an Isolation Forest and an auto
 
 ![From login to analyst: log in, collect, profile, detect, decide, review](docs/diagrams/session-pipeline.png)
 
-> **Status, 4 December 2026: work in progress.** The company, the normal sessions and the working
-> schedules are built and tested. The unusual scenarios, most features, both detectors, the
-> evaluation and the Keycloak lab are not built yet. There are no detection results so far.
+> **Status, 4 December 2026: work in progress.** The synthetic data (company, normal sessions, work
+> schedules, legitimate novelty and unusual stories) is built and tested. Most features, both
+> detectors, the evaluation and the Keycloak lab are not built yet. There are no detection results.
 
 ## How it works
 
@@ -33,7 +33,8 @@ The target design, end to end.
 | Company, access rights, habits | Jihad | Done |
 | Normal sessions and shift schedule | Jihad | Done |
 | `off_shift` feature | Jihad | Done |
-| Unusual scenarios, other eight features, split and scaling | Jihad | To do |
+| Legitimate novelty and unusual stories | Jihad | Done |
+| Other eight features, split and scaling | Jihad | To do |
 | Isolation Forest | Omaima | To do |
 | Autoencoder | Fatim Zahra | To do |
 | Evaluation framework | Amin | To do |
@@ -46,11 +47,14 @@ Generator output over 60 simulated days, from [Tests and results](docs/07-tests-
 | Measure | Value |
 |---|---|
 | Users / resources | 80 / 191 |
-| Sessions (all normal) | 3,328 |
-| Application requests | 30,178 |
-| Requests per session (median) | 9 |
-| Refused requests | 1.92% |
-| Off-shift sessions | 2.79% |
+| Sessions | 3,352 |
+| of which normal / legitimate novelty / unusual | 3,165 / 115 / 72 |
+| Application requests | 31,692 |
+| Unusual share of validation and of test | about 5% |
+| Unusual sessions in the training days | 0 |
+
+![Average behaviour per story](docs/images/08_behaviour_by_story.jpg)
+*A careful intruder looks like a normal user in everything except, sometimes, the hour.*
 
 ## Architecture
 
@@ -129,7 +133,7 @@ python src/features.py
 *Login hours. SOC analysts cover the whole day, pentesters sometimes work evenings, others mostly office hours.*
 
 ![Requests per session and per application](docs/images/04_statistics.jpg)
-*Requests per session and per application over 60 days.*
+*Requests per session and per application over 60 days (run with normal sessions only).*
 
 ## Documentation
 

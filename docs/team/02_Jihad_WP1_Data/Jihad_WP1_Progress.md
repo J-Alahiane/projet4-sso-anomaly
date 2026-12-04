@@ -9,7 +9,7 @@ Author: Jihad (WP1: data, synthetic sessions, features, splits). Last update: 4 
 | Fictional company: users, roles, access rights, habits | Done, run in Google Colab |
 | Normal sessions: IdP events, application events, labels | Done, run in Google Colab |
 | Shift schedule and ninth feature off_shift | Done, run in Google Colab |
-| Unusual stories (legit_novelty, atypical) | To do |
+| Unusual stories (legit_novelty, atypical) | Done, run in Google Colab (see docs/03-sessions.md and docs/07-tests-and-results.md) |
 | profiles.py (the other eight features) | To do |
 | split.py (split by run, scaling) | To do |
 | Data dictionary and dataset sheet | To do |

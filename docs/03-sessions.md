@@ -45,8 +45,25 @@ Two wrong passwords, then a successful login and nine document requests.
 
 ## Scenarios
 
-| Label | Meaning | State |
+### Legitimate but new (`legit_novelty`): should ideally not alert
+
+| Story | What happens | How many |
 |---|---|---|
-| normal | Habitual resources, few refusals | Done |
-| legit_novelty | New but allowed resources (new client, promotion); should not alert | To do |
-| atypical | Stolen account probing, curious insider, mass collection | To do |
+| new_client | A user is assigned one more client and starts opening its files | 20 users |
+| promotion | A staff member becomes a manager: team pages and more clients | 4 users |
+
+The first 5 sessions after the change carry this label. In them, 40% of requests go to newly granted
+pages; about 60% of those pages then become habits.
+
+### Unusual (`atypical`): should alert
+
+| Story | Login | Behaviour | Per period |
+|---|---|---|---|
+| stolen_account | 60% have 2 to 5 failed passwords; 50% off shift | 8 to 20 pages, half of them sensitive | 9 |
+| stolen_account_careful | Correct password; 50% off shift | Only the victim's habit pages | 3 |
+| curious_insider | Normal, own hours | 30% to 50% of requests try other clients' files, refused | 12 |
+| mass_collection | Normal | 40 to 100 allowed pages, a few seconds apart | 12 |
+
+A stolen account is an additional session next to the victim's own. The other two replace the user's
+session of that day. Unusual sessions happen only in validation (days 37 to 48) and test (days 49 to
+60), never in the training days.

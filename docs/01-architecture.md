@@ -44,7 +44,7 @@ A failed login has no session yet, so its `session_key` is empty.
 
 | Module | Role | Owner | State |
 |---|---|---|---|
-| `src/synth.py` | Synthetic company and sessions | Jihad | Normal sessions done |
+| `src/synth.py` | Synthetic company, sessions and stories | Jihad | Done |
 | `src/features.py` | Feature names, `off_shift` | Jihad | Done |
 | `src/profiles.py` | Raw events to one row per session | Jihad | To do |
 | `src/split.py` | Split by run, scaling | Jihad | To do |

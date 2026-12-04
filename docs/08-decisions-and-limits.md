@@ -19,4 +19,6 @@
 - All assumptions are chosen by us, not measured in a real company.
 - off_shift cannot reveal an intruder who connects during the victim's own shift.
 - HR, finance and IT users have small habit sets and may produce more false alarms (to be measured).
-- Only normal sessions exist today.
+- The unusual stories are ones we wrote ourselves; real attackers may behave differently.
+- Unusual sessions are about 5% of validation and test, far more than in reality, to keep results stable.
+- A careful intruder during the victim's shift leaves almost no trace in these features.
