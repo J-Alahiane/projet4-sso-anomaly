@@ -46,7 +46,7 @@ A failed login has no session yet, so its `session_key` is empty.
 |---|---|---|---|
 | `src/synth.py` | Synthetic company, sessions and stories | Jihad | Done |
 | `src/features.py` | Feature names, `off_shift` | Jihad | Done |
-| `src/profiles.py` | Raw events to one row per session | Jihad | To do |
+| `src/profiles.py` | Raw events to one row per session | Jihad | Done |
 | `src/split.py` | Split by run, scaling | Jihad | To do |
 | `src/detectors/iforest.py` | Isolation Forest | Omaima | To do |
 | `src/detectors/autoencoder.py` | Autoencoder | Fatim Zahra | To do |

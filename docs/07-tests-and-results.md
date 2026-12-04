@@ -59,3 +59,38 @@ Notebook: [`01_data_scenarios.ipynb`](../notebooks/01_data_scenarios.ipynb).
 ![Requests per session and per application](images/04_statistics.jpg)
 
 Notebook with all outputs: [`01_data_sessions.ipynb`](../notebooks/01_data_sessions.ipynb).
+
+## Session profiles (60 runs)
+
+| # | Check | Result |
+|---|---|---|
+| T13 | Four hand-written sessions give the expected values | Pass |
+| T14 | Removing a later session changes no earlier row | Pass |
+| T15 | One row per labelled session (3352), no missing value, no label column | Pass |
+| T16 | All 402 failed logins attached to a session | Pass |
+| T17 | off_shift in the table equals the direct computation | Pass after a fix to the check, see [Troubleshooting](09-troubleshooting.md) |
+
+2967 sessions are usable; 385 belong to the warm-up days.
+
+![Checks on the profile table and first rows](images/09_profile_checks.jpg)
+
+Mean `new_resource_ratio` of normal sessions by week: 0.527, 0.166, 0.102, 0.061, 0.056, 0.046,
+0.034, 0.033, 0.031 (weeks 1 to 9).
+
+| Feature (average, after warm-up) | normal | new_client | promotion | stolen | stolen careful | insider | mass |
+|---|---|---|---|---|---|---|---|
+| fail_ratio | 0.04 | 0.04 | 0.00 | 0.39 | 0.00 | 0.08 | 0.05 |
+| n_apps | 1.68 | 1.38 | 1.75 | 2.00 | 1.67 | 1.33 | 2.00 |
+| n_resources | 7.09 | 7.77 | 8.90 | 9.00 | 6.83 | 7.96 | 35.83 |
+| n_requests | 9.04 | 9.45 | 9.95 | 12.56 | 10.17 | 8.50 | 65.75 |
+| deny_ratio | 0.02 | 0.01 | 0.00 | 0.49 | 0.00 | 0.41 | 0.00 |
+| new_resource_ratio | 0.07 | 0.24 | 0.35 | 0.49 | 0.00 | 0.44 | 0.05 |
+| duration_s | 587.60 | 581.69 | 658.45 | 754.61 | 595.17 | 567.42 | 353.00 |
+| off_shift | 0.03 | 0.04 | 0.05 | 0.44 | 0.33 | 0.08 | 0.04 |
+| idp_duration_s | 459.48 | 410.40 | 496.30 | 531.44 | 411.83 | 401.71 | 343.75 |
+
+n_logins is 1.00 everywhere. These averages describe our own generator; they are not detection results.
+
+![History cold start and average features per scenario](images/10_cold_start_and_features.jpg)
+
+Notebook: [`01_data_profiles.ipynb`](../notebooks/01_data_profiles.ipynb).

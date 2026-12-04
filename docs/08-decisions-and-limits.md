@@ -10,7 +10,9 @@
 | Ninth feature off_shift | The guide's eight features ignore the time of day | Model input size 9; to confirm with the professor |
 | Schedule file as a new raw input | off_shift needs the planned hours | The Phase 2 lab must provide it |
 | Owner of the Keycloak lab | The Phase 1 guide assigns it to nobody | To assign |
-| Cold start rule for new_resource_ratio | In a user's first sessions everything is new | To define |
+| Cold start: days 1 to 7 are warm-up | In a user's first sessions everything is new | 385 sessions left out of the split |
+| Failed logins attached within 15 minutes | They carry no session key | Changes fail_ratio |
+| Only successful openings count as used | A refused page was never really seen | Changes new_resource_ratio |
 
 ## Limits
 
@@ -22,3 +24,8 @@
 - The unusual stories are ones we wrote ourselves; real attackers may behave differently.
 - Unusual sessions are about 5% of validation and test, far more than in reality, to keep results stable.
 - A careful intruder during the victim's shift leaves almost no trace in these features.
+- n_logins is 1 in every synthetic session, so it carries no information here. The login-only baseline
+  therefore rests on fail_ratio and idp_duration_s, and idp_duration_s is 0 without a logout. This
+  must be said when baseline and enriched results are compared.
+- new_resource_ratio keeps falling after the warm-up (0.17 in week 2, 0.03 in week 9), so early
+  training days look more "new" than the test days.

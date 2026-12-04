@@ -1,4 +1,4 @@
-"""Feature contract shared by the team. profiles.py (next step) computes the first eight."""
+"""Feature contract shared by the team. profiles.py computes the first eight."""
 import pandas as pd
 
 FEATURES = ["n_logins", "fail_ratio", "n_apps", "n_resources", "n_requests",

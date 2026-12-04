@@ -8,8 +8,9 @@ behavioural profile per session, to be scored by an Isolation Forest and an auto
 ![From login to analyst: log in, collect, profile, detect, decide, review](docs/diagrams/session-pipeline.png)
 
 > **Status, 4 December 2026: work in progress.** The synthetic data (company, normal sessions, work
-> schedules, legitimate novelty and unusual stories) is built and tested. Most features, both
-> detectors, the evaluation and the Keycloak lab are not built yet. There are no detection results.
+> schedules, legitimate novelty and unusual stories) and the nine session features are built and tested.
+> The split, both detectors, the evaluation and the Keycloak lab are not built yet. There are no
+> detection results.
 
 ## How it works
 
@@ -34,7 +35,8 @@ The target design, end to end.
 | Normal sessions and shift schedule | Jihad | Done |
 | `off_shift` feature | Jihad | Done |
 | Legitimate novelty and unusual stories | Jihad | Done |
-| Other eight features, split and scaling | Jihad | To do |
+| Session profiles: the other eight features | Jihad | Done |
+| Split and scaling, data dictionary | Jihad | To do |
 | Isolation Forest | Omaima | To do |
 | Autoencoder | Fatim Zahra | To do |
 | Evaluation framework | Amin | To do |
@@ -50,6 +52,7 @@ Generator output over 60 simulated days, from [Tests and results](docs/07-tests-
 | Sessions | 3,352 |
 | of which normal / legitimate novelty / unusual | 3,165 / 115 / 72 |
 | Application requests | 31,692 |
+| Session profiles usable after the 7 warm-up days | 2,967 |
 | Unusual share of validation and of test | about 5% |
 | Unusual sessions in the training days | 0 |
 
@@ -71,14 +74,14 @@ flowchart LR
   K["Phase 2: Keycloak + app_hr + app_docs (planned)"]
   R["Raw files<br/>idp_events · app_events · schedule"]
   L["labels.csv (kept apart)"]
-  P["profiles.py · split.py (planned)"]
+  P["profiles.py (built) · split.py (planned)"]
   I["Isolation Forest (planned)"]
   A["Autoencoder 9-4-2-4-9 (planned)"]
   E["evaluate.py (planned)"]
   G --> R
   K -.-> R
   G --> L
-  R -.-> P
+  R --> P
   P -.-> I
   P -.-> A
   I -.-> E
@@ -120,9 +123,11 @@ contains the code it needs. Locally:
 pip install -r requirements.txt
 python src/synth.py
 python src/features.py
+python src/profiles.py
 ```
 
-`synth.py` writes the CSV files to `data/`, which is not committed.
+`synth.py` writes the CSV files to `data/`, and `profiles.py` then writes
+`data/processed/profiles.csv`. The `data/` folder is not committed.
 
 ## Screenshots
 

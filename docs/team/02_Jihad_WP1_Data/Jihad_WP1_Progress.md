@@ -10,7 +10,7 @@ Author: Jihad (WP1: data, synthetic sessions, features, splits). Last update: 4 
 | Normal sessions: IdP events, application events, labels | Done, run in Google Colab |
 | Shift schedule and ninth feature off_shift | Done, run in Google Colab |
 | Unusual stories (legit_novelty, atypical) | Done, run in Google Colab (see docs/03-sessions.md and docs/07-tests-and-results.md) |
-| profiles.py (the other eight features) | To do |
+| profiles.py (the other eight features) | Done, run in Google Colab |
 | split.py (split by run, scaling) | To do |
 | Data dictionary and dataset sheet | To do |
 | Keycloak lab and the two Flask applications (Phase 2) | Postponed |
@@ -139,6 +139,20 @@ Most requests go to app_docs, because client documents live there.
 
 The first run stopped on a check requiring at least 94% of office-staff logins between 08:00 and 18:00. The check used only 5 runs, and in that sample 16 of 222 logins (7.2%) were outside. Over 60 runs with 3 different seeds the share was 2.0% to 3.0%, in line with the 3% setting. The check now uses 20 runs. The generator itself was not changed.
 
+## Session profiles (notebook 01_data_profiles)
+
+profiles.py turns the raw files into one row per session. Our choices:
+
+- A failed login belongs to the user's next successful login within 15 minutes (402 of 402 attached).
+- A resource is new if the user had not successfully opened it before the session started.
+- Days 1 to 7 are warm-up: 385 sessions build the history, 2967 are usable.
+
+n_logins is 1 in every synthetic session. We keep it for the guide's feature list and report that the login-only baseline is therefore weak.
+
+![Checks on the profile table](../../images/09_profile_checks.jpg)
+
+![Cold start by week and average features per scenario](../../images/10_cold_start_and_features.jpg)
+
 ## Files produced
 
 | File | Columns |
@@ -147,8 +161,9 @@ The first run stopped on a check requiring at least 94% of office-staff logins b
 | data/raw/app_events.csv | run_id, time, app, user, session_key, resource, action, status |
 | data/raw/schedule.csv | run_id, user, shift, shift_start, shift_end |
 | data/labels/labels.csv | run_id, session_key, scenario, label |
+| data/processed/profiles.csv | run_id, session_key, user, start, warmup, the 9 features, idp_duration_s |
 
-Labels are kept apart from the raw data. Today every session is labelled normal.
+Labels are kept apart from the raw data. Labels are normal, legit_novelty or atypical.
 
 ## Privacy
 
@@ -160,10 +175,12 @@ Users and sessions are replaced by HMAC-SHA256 tokens. The value written in the 
 |---|---|
 | src/synth.py | Company, users, schedule, sessions, self-checks |
 | src/features.py | The list of 9 features and the off_shift computation, with a test |
+| src/profiles.py | Raw events to one row per session, with tests |
+| notebooks/01_data_profiles.ipynb | Profiles, executed in Colab |
 | notebooks/01_data.ipynb | The company, executed |
 | notebooks/01_data_sessions.ipynb | Sessions and off_shift, executed in Colab |
 
-To run: open a notebook in Google Colab and choose Run all. Both notebooks contain the source code and need no other file.
+To run: open a notebook in Google Colab and choose Run all. The notebooks contain the source code and need no other file. The stories run is in notebooks/01_data_scenarios.ipynb.
 
 ## Limits
 
