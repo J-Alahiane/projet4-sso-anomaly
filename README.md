@@ -16,7 +16,9 @@ normal for that user. This project turns identity-provider events and applicatio
 behavioural profile per session, to be scored by an Isolation Forest and an autoencoder. It runs on
 **synthetic data** from an invented 80-user consulting firm.
 
-![From login to analyst: log in, collect, profile, detect, decide, review](docs/diagrams/session-pipeline.png)
+![Architecture and technologies: generator and planned lab, raw CSV files, profiles and split, Isolation Forest and autoencoder, evaluation](docs/diagrams/architecture.png)
+
+<sub>Icons from Simple Icons. Logos are trademarks of their owners.</sub>
 
 > **Status, 4 December 2026.** The data part is built and tested: generator, nine session features,
 > split and scaling, data dictionary and dataset sheet. **The detectors and the evaluation can start
@@ -100,6 +102,8 @@ alerts = test_scores >= threshold                   # the threshold is never cha
 ## How it works
 
 The target design, end to end. Steps 1 to 3 exist on synthetic data.
+
+![From login to analyst: log in, collect, profile, detect, decide, review](docs/diagrams/session-pipeline.png)
 
 1. **Log in.** A user authenticates once on the identity provider (Keycloak in Phase 2) and opens two
    applications, `app_hr` and `app_docs`.
@@ -203,7 +207,7 @@ All pass: [Tests and results](docs/07-tests-and-results.md).
 
 ## Architecture
 
-![Architecture: data sources, raw files, pipeline and results](docs/diagrams/architecture.png)
+The picture of the whole system, with the tools, is [at the top of this page](#sso-anomaly-detection-spotting-unusual-access-after-a-valid-login).
 
 <details>
 <summary>Text version of the diagram (Mermaid)</summary>
