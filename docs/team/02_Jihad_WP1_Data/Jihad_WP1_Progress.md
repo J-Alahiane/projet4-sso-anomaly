@@ -53,7 +53,7 @@ There are two applications, app_hr and app_docs, with 191 resources in total.
 
 ## Results of the first Colab run (notebook 01_data)
 
-![Users, rights and habits per role](captures/01_company_summary.jpg)
+![Users, rights and habits per role](../../images/01_company_summary.jpg)
 
 | Group | Clients (average) | Allowed resources | Habit size |
 |---|---|---|---|
@@ -127,13 +127,13 @@ Seed 1, 60 runs, executed in Google Colab on 4 December 2026. All checks passed.
 
 Most requests go to app_docs, because client documents live there.
 
-![Checks and one real session after two failed logins](captures/03_checks_and_example.jpg)
+![Checks and one real session after two failed logins](../../images/03_checks_and_example.jpg)
 
-![Requests per session and per application](captures/04_statistics.jpg)
+![Requests per session and per application](../../images/04_statistics.jpg)
 
-![Login hours by group](captures/05_login_hours.jpg)
+![Login hours by group](../../images/05_login_hours.jpg)
 
-![off_shift check](captures/06_off_shift.jpg)
+![off_shift check](../../images/06_off_shift.jpg)
 
 ## A problem met and fixed
 
