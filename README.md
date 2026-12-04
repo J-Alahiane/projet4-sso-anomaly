@@ -8,9 +8,9 @@ behavioural profile per session, to be scored by an Isolation Forest and an auto
 ![From login to analyst: log in, collect, profile, detect, decide, review](docs/diagrams/session-pipeline.png)
 
 > **Status, 4 December 2026: work in progress.** The synthetic data (company, normal sessions, work
-> schedules, legitimate novelty and unusual stories) and the nine session features are built and tested.
-> The split, both detectors, the evaluation and the Keycloak lab are not built yet. There are no
-> detection results.
+> schedules, legitimate novelty and unusual stories), the nine session features and the data split are
+> built and tested. Both detectors, the evaluation and the Keycloak lab are not built yet. There are
+> no detection results.
 
 ## How it works
 
@@ -36,7 +36,8 @@ The target design, end to end.
 | `off_shift` feature | Jihad | Done |
 | Legitimate novelty and unusual stories | Jihad | Done |
 | Session profiles: the other eight features | Jihad | Done |
-| Split and scaling, data dictionary | Jihad | To do |
+| Split and scaling | Jihad | Done |
+| Data dictionary and dataset sheet | Jihad | To do |
 | Isolation Forest | Omaima | To do |
 | Autoencoder | Fatim Zahra | To do |
 | Evaluation framework | Amin | To do |
@@ -53,6 +54,7 @@ Generator output over 60 simulated days, from [Tests and results](docs/07-tests-
 | of which normal / legitimate novelty / unusual | 3,165 / 115 / 72 |
 | Application requests | 31,692 |
 | Session profiles usable after the 7 warm-up days | 2,967 |
+| Train / validation / test sessions | 1,610 / 678 / 679 |
 | Unusual share of validation and of test | about 5% |
 | Unusual sessions in the training days | 0 |
 
@@ -74,7 +76,7 @@ flowchart LR
   K["Phase 2: Keycloak + app_hr + app_docs (planned)"]
   R["Raw files<br/>idp_events · app_events · schedule"]
   L["labels.csv (kept apart)"]
-  P["profiles.py (built) · split.py (planned)"]
+  P["profiles.py · split.py"]
   I["Isolation Forest (planned)"]
   A["Autoencoder 9-4-2-4-9 (planned)"]
   E["evaluate.py (planned)"]
@@ -110,7 +112,7 @@ flowchart LR
 | Python, NumPy, pandas | Generator and features | In use |
 | matplotlib | Plots | In use |
 | Google Colab | Execution | In use |
-| scikit-learn | Isolation Forest, scaling, metrics | Planned |
+| scikit-learn | Scaling now; Isolation Forest and metrics later | In use |
 | TensorFlow and Keras | Autoencoder | Planned |
 | Keycloak, Docker, Flask | Phase 2 lab | Planned |
 
@@ -124,10 +126,12 @@ pip install -r requirements.txt
 python src/synth.py
 python src/features.py
 python src/profiles.py
+python src/split.py
 ```
 
 `synth.py` writes the CSV files to `data/`, and `profiles.py` then writes
-`data/processed/profiles.csv`. The `data/` folder is not committed.
+`data/processed/profiles.csv`, and `split.py` adds `splits.json` and `scaler.joblib`. The `data/` folder
+is not committed.
 
 ## Screenshots
 

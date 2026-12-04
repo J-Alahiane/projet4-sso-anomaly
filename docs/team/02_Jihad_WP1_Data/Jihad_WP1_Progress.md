@@ -11,7 +11,7 @@ Author: Jihad (WP1: data, synthetic sessions, features, splits). Last update: 4 
 | Shift schedule and ninth feature off_shift | Done, run in Google Colab |
 | Unusual stories (legit_novelty, atypical) | Done, run in Google Colab (see docs/03-sessions.md and docs/07-tests-and-results.md) |
 | profiles.py (the other eight features) | Done, run in Google Colab |
-| split.py (split by run, scaling) | To do |
+| split.py (split by run, scaling) | Done, run in Google Colab |
 | Data dictionary and dataset sheet | To do |
 | Keycloak lab and the two Flask applications (Phase 2) | Postponed |
 
@@ -153,6 +153,21 @@ n_logins is 1 in every synthetic session. We keep it for the guide's feature lis
 
 ![Cold start by week and average features per scenario](../../images/10_cold_start_and_features.jpg)
 
+## Split and scaling (notebook 01_data_split)
+
+| Set | Days | Sessions |
+|---|---|---|
+| Warm-up | 1 to 7 | 385 |
+| Train (legitimate only) | 8 to 36 | 1610 |
+| Validation | 37 to 48 | 678 |
+| Test | 49 to 60 | 679 |
+
+log(1 + x) on four long-tailed columns, scaling learned on train only, off_shift left as 0 or 1. The team calls load_splits("baseline") or load_splits("enriched").
+
+![Set sizes and shapes](../../images/11_split_sizes.jpg)
+
+![Validation values per scenario](../../images/12_validation_by_scenario.jpg)
+
 ## Files produced
 
 | File | Columns |
@@ -175,6 +190,8 @@ Users and sessions are replaced by HMAC-SHA256 tokens. The value written in the 
 |---|---|
 | src/synth.py | Company, users, schedule, sessions, self-checks |
 | src/features.py | The list of 9 features and the off_shift computation, with a test |
+| src/split.py | Split by day, scaling, load_splits |
+| notebooks/01_data_split.ipynb | Split, executed in Colab |
 | src/profiles.py | Raw events to one row per session, with tests |
 | notebooks/01_data_profiles.ipynb | Profiles, executed in Colab |
 | notebooks/01_data.ipynb | The company, executed |

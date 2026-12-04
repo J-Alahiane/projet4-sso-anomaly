@@ -94,3 +94,23 @@ n_logins is 1.00 everywhere. These averages describe our own generator; they are
 ![History cold start and average features per scenario](images/10_cold_start_and_features.jpg)
 
 Notebook: [`01_data_profiles.ipynb`](../notebooks/01_data_profiles.ipynb).
+
+## Split and scaling
+
+| # | Check | Result |
+|---|---|---|
+| T18 | On invented days: every day in exactly one set | Pass |
+| T19 | Train drops unusual and unlabeled sessions | Pass |
+| T20 | Changing the test days changes neither train nor validation values | Pass |
+| T21 | Scaled train columns have mean 0 and spread 1; off_shift unchanged | Pass |
+| T22 | Real data: 385 / 1610 / 678 / 679 sessions, no unusual session in train, saved scaler matches | Pass |
+
+![Set sizes and shapes](images/11_split_sizes.jpg)
+
+Average scaled value per scenario on **validation** (the test set was not looked at):
+
+![Validation values per scenario](images/12_validation_by_scenario.jpg)
+
+`n_logins` is 0 everywhere after scaling because it is constant.
+
+Notebook: [`01_data_split.ipynb`](../notebooks/01_data_split.ipynb).

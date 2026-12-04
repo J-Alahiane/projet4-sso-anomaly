@@ -17,3 +17,5 @@ Shared interface: `fit(X_train)` and `score(X)`, one score per row.
 
 Detailed guides: [Isolation Forest](team/03_Omaima_WP2_IsolationForest/Omaima_WP2_IsolationForest.md),
 [Autoencoder](team/04_FatimZahra_WP3_Autoencoder/FatimZahra_WP3_Autoencoder.md).
+
+Data: `load_splits("baseline")` or `load_splits("enriched")`, see [Evaluation](06-evaluation.md#data-split).

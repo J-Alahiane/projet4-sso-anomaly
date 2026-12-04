@@ -12,6 +12,9 @@
 | Owner of the Keycloak lab | The Phase 1 guide assigns it to nobody | To assign |
 | Cold start: days 1 to 7 are warm-up | In a user's first sessions everything is new | 385 sessions left out of the split |
 | Failed logins attached within 15 minutes | They carry no session key | Changes fail_ratio |
+| log(1 + x) on four long-tailed columns | A few very large sessions would dominate | Changes distances and errors |
+| off_shift left as 0 or 1 | Standardised, a 1 would be about 5.7 | Not yet compared with the scaled version |
+| Legitimate novelty stays in train | It is legitimate and models should see change | 65 of 1610 train sessions |
 | Only successful openings count as used | A refused page was never really seen | Changes new_resource_ratio |
 
 ## Limits
@@ -29,3 +32,5 @@
   must be said when baseline and enriched results are compared.
 - new_resource_ratio keeps falling after the warm-up (0.17 in week 2, 0.03 in week 9), so early
   training days look more "new" than the test days.
+- On validation, normal sessions average -0.44 on scaled new_resource_ratio, while train averages 0:
+  histories keep growing, so this feature drifts between train and later days.

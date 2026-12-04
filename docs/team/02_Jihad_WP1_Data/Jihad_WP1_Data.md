@@ -63,7 +63,7 @@ Example: the set contains payslips and policies. A session visits payslips, poli
 1. Assign whole run_id values to train, validation and test (for example 60 / 20 / 20, in time order) and save splits.json.
 2. Train contains only legitimate runs when you can produce them; validation and test contain both kinds.
 3. Optionally apply log1p to counts, fit StandardScaler on train only, transform all three, save with joblib.
-4. Offer one function, load_splits(feature_set), returning X_train, X_val, X_test, meta_val, meta_test.
+4. Offer one function, load_splits(feature_set), returning a dictionary with X_train, X_val, X_test, X_val_legit, meta_val, meta_test.
 
 ## Definition of done
 
