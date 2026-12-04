@@ -12,7 +12,7 @@ Author: Jihad (WP1: data, synthetic sessions, features, splits). Last update: 4 
 | Unusual stories (legit_novelty, atypical) | Done, run in Google Colab (see docs/03-sessions.md and docs/07-tests-and-results.md) |
 | profiles.py (the other eight features) | Done, run in Google Colab |
 | split.py (split by run, scaling) | Done, run in Google Colab |
-| Data dictionary and dataset sheet | To do |
+| Data dictionary and dataset sheet | Done (docs/10-data-dictionary.md, docs/11-dataset-sheet.md) |
 | Keycloak lab and the two Flask applications (Phase 2) | Postponed |
 
 ## Decisions to confirm with the team

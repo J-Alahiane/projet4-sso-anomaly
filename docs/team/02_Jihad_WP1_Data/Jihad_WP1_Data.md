@@ -36,7 +36,7 @@ You own everything before the models. Everyone depends on your output, so delive
                                   scenario and label written only to labels.csv
 ```
 
-1. **Roles:** 17 roles in 8 departments. Each has allowed resources in app_hr and app_docs.
+1. **Roles:** 16 roles in 8 departments. Each has allowed resources in app_hr and app_docs.
 2. **Users:** 80, each with a role and a personal habit, which is the subset of resources usually visited.
 3. **Runs:** one run is one day with many sessions. Use np.random.default_rng(seed) so the same seed gives the same files.
 4. **Events:** LOGIN (sometimes preceded by LOGIN_ERROR), application requests inside the session, LOGOUT.

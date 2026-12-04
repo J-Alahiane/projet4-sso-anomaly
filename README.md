@@ -37,7 +37,7 @@ The target design, end to end.
 | Legitimate novelty and unusual stories | Jihad | Done |
 | Session profiles: the other eight features | Jihad | Done |
 | Split and scaling | Jihad | Done |
-| Data dictionary and dataset sheet | Jihad | To do |
+| Data dictionary and dataset sheet | Jihad | Done |
 | Isolation Forest | Omaima | To do |
 | Autoencoder | Fatim Zahra | To do |
 | Evaluation framework | Amin | To do |
@@ -97,7 +97,7 @@ flowchart LR
 
 - Join identity and application logs: the central question is how much application data adds over
   login data alone.
-- A realistic firm: 8 departments, 17 roles, a client wall, personal habits, and SOC shifts that
+- A realistic firm: 8 departments, 16 roles, a client wall, personal habits, and SOC shifts that
   cover 24 hours.
 - A ninth feature, `off_shift`, judged against each user's own schedule, so night work by the SOC is
   not flagged for its hour.
@@ -157,6 +157,8 @@ is not committed.
 | 7 | [Tests and results](docs/07-tests-and-results.md) | The checks and the generated data |
 | 8 | [Decisions and limits](docs/08-decisions-and-limits.md) | Open decisions and what the project cannot show |
 | 9 | [Troubleshooting](docs/09-troubleshooting.md) | Problems met, with fixes |
+| 10 | [Data dictionary](docs/10-data-dictionary.md) | Every file and variable, with rules and edge cases |
+| 11 | [Dataset sheet](docs/11-dataset-sheet.md) | Origin, composition, labels, exclusions, limits, use |
 
 Other folders: [`src/`](src/) (code), [`notebooks/`](notebooks/) (executed notebooks),
 [`docs/team/`](docs/team/) (one detailed work guide per member).
