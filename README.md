@@ -11,7 +11,7 @@
 ![Docker (planned)](https://img.shields.io/badge/Docker-planned-lightgrey?logo=docker&logoColor=white)
 ![Flask (planned)](https://img.shields.io/badge/Flask-planned-lightgrey?logo=flask&logoColor=white)
 
-A login; through single sign-on can be perfectly valid and still be followed by behaviour that is not
+A login through single sign-on can be perfectly valid and still be followed by behaviour that is not
 normal for that user. This project turns identity-provider events and application logs into one
 behavioural profile per session, to be scored by an Isolation Forest and an autoencoder. It runs on
 **synthetic data** from an invented 80-user consulting firm.
