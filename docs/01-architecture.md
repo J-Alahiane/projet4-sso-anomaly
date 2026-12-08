@@ -48,7 +48,7 @@ A failed login has no session yet, so its `session_key` is empty.
 | `src/features.py` | Feature names, `off_shift` | Jihad | Done |
 | `src/profiles.py` | Raw events to one row per session | Jihad | Done |
 | `src/split.py` | Split by run, scaling | Jihad | Done |
-| `src/detectors/iforest.py` | Isolation Forest | Omaima | To do |
+| `src/detectors/iforest.py` | Isolation Forest | Omaima | Code merged, results to come |
 | `src/detectors/autoencoder.py` | Autoencoder | Fatim Zahra | To do |
 | `src/evaluate.py` | Thresholds, metrics, plots | Amin | To do |
 

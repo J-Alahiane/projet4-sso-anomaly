@@ -20,9 +20,10 @@ behavioural profile per session, to be scored by an Isolation Forest and an auto
 
 <sub>Icons from Simple Icons. Logos are trademarks of their owners.</sub>
 
-> **Status, 4 December 2026.** The data part is built and tested: generator, nine session features,
-> split and scaling, data dictionary and dataset sheet. **The detectors and the evaluation can start
-> now.** They are not built yet, nor is the Keycloak lab. There are no detection results.
+> **Status, 8 December 2026.** The data part is built and tested: generator, nine session features,
+> split and scaling, data dictionary and dataset sheet. The Isolation Forest code is merged; its
+> notebook cells have no saved results yet. **The autoencoder and the evaluation can start now.** They
+> are not built yet, nor is the Keycloak lab. There are no detection results.
 
 **Contents:** [Start your part](#start-your-part) · [How it works](#how-it-works) ·
 [What has been built](#what-has-been-built-and-how) · [Architecture](#architecture) ·
@@ -219,7 +220,7 @@ flowchart LR
   R["Raw files<br/>idp_events · app_events · schedule"]
   L["labels.csv (kept apart)"]
   P["profiles.py · split.py"]
-  I["Isolation Forest (planned)"]
+  I["Isolation Forest (code merged)"]
   A["Autoencoder 9-4-2-4-9 (planned)"]
   E["evaluate.py (planned)"]
   G --> R
@@ -238,15 +239,15 @@ flowchart LR
 | Component | Use | State |
 |---|---|---|
 | Python, NumPy, pandas | Generator and features | In use |
-| scikit-learn | Scaling now; Isolation Forest and metrics later | In use |
+| scikit-learn | Scaling and Isolation Forest; metrics later | In use |
 | matplotlib | Plots | In use |
 | Google Colab | Execution | In use |
 | TensorFlow and Keras | Autoencoder | Planned |
 | Keycloak, Docker, Flask | Phase 2 lab | Planned |
 
 ```
-src/          synth.py · features.py · profiles.py · split.py
-notebooks/    executed notebooks, one per step
+src/          synth.py · features.py · profiles.py · split.py · detectors/iforest.py
+notebooks/    one notebook per step
 docs/         pages 01 to 11, diagrams, screenshots
 docs/team/    one detailed work guide per member
 data/         generated when the code runs, not committed
@@ -260,7 +261,7 @@ data/         generated when the code runs, not committed
 | Features, split and scaling | Jihad | Done |
 | Data dictionary and dataset sheet | Jihad | Done |
 | Detector base class | First detector author | To do |
-| Isolation Forest | Omaima | In progress: detector and notebook merged ([PR #1](https://github.com/J-Alahiane/projet4-sso-anomaly/pull/1)) |
+| Isolation Forest | Omaima | Code merged ([PR #1](https://github.com/J-Alahiane/projet4-sso-anomaly/pull/1)), results to come |
 | Autoencoder | Fatim Zahra | To do |
 | Evaluation framework | Amin | To do |
 | Phase 2: Keycloak lab and two Flask applications | To assign | To do |
@@ -322,12 +323,12 @@ Systems. Mini-project on unsupervised learning (Pr. A. Chhaybi), academic year 2
 
 ### Contributors
 
-| Member | GitHub | Part | What is in the repository |
-|---|---|---|---|
-| ALAHIANE Jihad Mohamed | [@J-Alahiane](https://github.com/J-Alahiane) | WP1 data | Generator `src/synth.py`, `features.py`, `profiles.py`, `split.py`; data notebooks `01_data*`; documentation, diagrams, data dictionary and dataset sheet |
-| ALMA Omaima | [@yozng](https://github.com/yozng) | WP2 Isolation Forest | `src/detectors/iforest.py` and `notebooks/02_iforest.ipynb`, merged through [PR #1](https://github.com/J-Alahiane/projet4-sso-anomaly/pull/1) |
-| GAAMOUSSI Fatimazohra | [@gaamoussifatimazohra](https://github.com/gaamoussifatimazohra) | WP3 Autoencoder | Branch `wp3-autoencoder` opened; no autoencoder code yet |
-| EL-BAKKOURI Mohamed Amine | [@medAmineElbakk](https://github.com/medAmineElbakk) | WP4 Evaluation | No commits yet |
+| Member | Part | In the repository |
+|---|---|---|
+| [ALAHIANE Jihad Mohamed](https://github.com/J-Alahiane) | WP1 data | Generator `src/synth.py`, `features.py`, `profiles.py`, `split.py`; data notebooks `01_data*`; documentation, diagrams, data dictionary and dataset sheet |
+| [ALMA Omaima](https://github.com/yozng) | WP2 Isolation Forest | `src/detectors/iforest.py` and `notebooks/02_iforest.ipynb`, merged through [PR #1](https://github.com/J-Alahiane/projet4-sso-anomaly/pull/1) |
+| [GAAMOUSSI Fatimazohra](https://github.com/gaamoussifatimazohra) | WP3 Autoencoder | Branch `wp3-autoencoder` opened; no autoencoder code yet |
+| [EL-BAKKOURI Mohamed Amine](https://github.com/medAmineElbakk) | WP4 Evaluation | No commits yet |
 
 Updated on 8 December 2026 from the commit history.
 

@@ -2,7 +2,8 @@
 
 [Back to the README](../README.md)
 
-**Planned, not implemented yet.** Both detectors learn what legitimate sessions look like and give
+The Isolation Forest code is in [`src/detectors/iforest.py`](../src/detectors/iforest.py), with no
+saved results yet. The autoencoder is not implemented. Both detectors learn what legitimate sessions look like and give
 every session a score: higher means more unusual. A score is a ranking, not a probability of attack.
 
 | | Isolation Forest | Autoencoder |
