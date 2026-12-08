@@ -260,7 +260,7 @@ data/         generated when the code runs, not committed
 | Features, split and scaling | Jihad | Done |
 | Data dictionary and dataset sheet | Jihad | Done |
 | Detector base class | First detector author | To do |
-| Isolation Forest | Omaima | To do |
+| Isolation Forest | Omaima | In progress: detector and notebook merged ([PR #1](https://github.com/J-Alahiane/projet4-sso-anomaly/pull/1)) |
 | Autoencoder | Fatim Zahra | To do |
 | Evaluation framework | Amin | To do |
 | Phase 2: Keycloak lab and two Flask applications | To assign | To do |
@@ -319,5 +319,16 @@ Also open: who builds the Keycloak lab, and which licence to use.
 ALAHIANE Jihad Mohamed, ALMA Omaima, GAAMOUSSI Fatimazohra and EL-BAKKOURI Mohamed Amine,
 engineering students at ENSA Kénitra (Ibn Tofail University), Networks and Telecommunications
 Systems. Mini-project on unsupervised learning (Pr. A. Chhaybi), academic year 2026-2027.
+
+### Contributors
+
+| Member | GitHub | Part | What is in the repository |
+|---|---|---|---|
+| ALAHIANE Jihad Mohamed | [@J-Alahiane](https://github.com/J-Alahiane) | WP1 data | Generator `src/synth.py`, `features.py`, `profiles.py`, `split.py`; data notebooks `01_data*`; documentation, diagrams, data dictionary and dataset sheet |
+| ALMA Omaima | [@yozng](https://github.com/yozng) | WP2 Isolation Forest | `src/detectors/iforest.py` and `notebooks/02_iforest.ipynb`, merged through [PR #1](https://github.com/J-Alahiane/projet4-sso-anomaly/pull/1) |
+| GAAMOUSSI Fatimazohra | [@gaamoussifatimazohra](https://github.com/gaamoussifatimazohra) | WP3 Autoencoder | Branch `wp3-autoencoder` opened; no autoencoder code yet |
+| EL-BAKKOURI Mohamed Amine | [@medAmineElbakk](https://github.com/medAmineElbakk) | WP4 Evaluation | No commits yet |
+
+Updated on 8 December 2026 from the commit history.
 
 Built for education. All users, companies and data are invented.
