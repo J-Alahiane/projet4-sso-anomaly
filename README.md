@@ -303,7 +303,7 @@ Also open: who builds the Keycloak lab, and which licence to use.
 | # | Page | What it covers |
 |---|---|---|
 | 1 | [Architecture](docs/01-architecture.md) | The question, two phases, raw files, modules, rules |
-| 2 | [The company](docs/02-company.md) | Departments, roles, access rights, habits |
+| 2 | [The company](docs/02-company.md) | Reference architecture of the firm: departments, roles, pages, access rights, shifts, logs, Keycloak mapping |
 | 3 | [Session simulation](docs/03-sessions.md) | Assumptions, shifts, an example, scenarios |
 | 4 | [Features](docs/04-features.md) | The nine features and `off_shift` |
 | 5 | [Detectors](docs/05-detectors.md) | Isolation Forest and autoencoder (planned) |
