@@ -1,0 +1,6 @@
+session_key,run_id,user,scenario,label,anomaly_score,alert,rank,main_contributors,error_n_logins,error_fail_ratio,error_n_apps,error_n_resources,error_n_requests,error_deny_ratio,error_new_resource_ratio,error_duration_s,error_off_shift
+96d1a4b92c0485d3,39,82b3d89d7fb72385,mass_collection,atypical,10.958086967468262,True,1,"n_requests, n_resources, new_resource_ratio",3.8272086e-10,0.037622843,6.285252,36.44937,47.54112,2.9098257e-05,8.038564,0.26656246,0.0042595165
+e6ce41d0b926836b,44,48519b55f0d720dd,mass_collection,atypical,10.88425064086914,True,2,"n_requests, n_resources, n_apps",2.7374827e-10,0.031309303,5.934395,28.250935,56.37955,2.0969766e-05,5.704003,1.6540143,0.0040362263
+045d51f993d38bb1,48,599412ddffbf39c1,mass_collection,atypical,10.451236724853516,True,3,"n_requests, n_resources, new_resource_ratio",2.4617863e-10,0.029019741,6.013605,37.106453,39.0696,1.8953942e-05,7.0093412,4.829089,0.0040004067
+b60c09441cb8f696,37,7ff1be5a15df3d44,mass_collection,atypical,10.369384765625,True,4,"n_requests, n_resources, n_apps",2.511948e-10,0.029714823,5.9184246,28.07913,51.78795,1.9299858e-05,5.4933114,2.0119102,0.0039950777
+fe2f0c17487dd3c2,46,03a6d33646f80d27,mass_collection,atypical,9.31771469116211,True,5,"n_requests, n_resources, new_resource_ratio",3.7196113e-10,0.03704519,6.245726,28.951729,41.046436,2.8297778e-05,6.406278,1.1679479,0.0042377403

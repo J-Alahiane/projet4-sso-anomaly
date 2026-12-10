@@ -1,0 +1,2 @@
+threshold,precision,recall,f1_score,false_alert_rate,legit_novelty_alert_rate
+1.1231550149999976,0.45,0.75,0.5625,0.0514018691588785,0.07692307692307693
