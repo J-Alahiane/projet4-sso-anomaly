@@ -1,0 +1,16 @@
+{
+    "hidden": 4,
+    "latent": 3,
+    "batch_size": 16,
+    "learning_rate": 0.001,
+    "epochs": 500,
+    "patience": 20,
+    "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+    ],
+    "alert_budget": 0.05
+}
