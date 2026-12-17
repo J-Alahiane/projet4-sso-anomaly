@@ -328,7 +328,7 @@ Systems. Mini-project on unsupervised learning (Pr. A. Chhaybi), academic year 2
 | [ALAHIANE Jihad Mohamed](https://github.com/J-Alahiane) | WP1 data | Generator `src/synth.py`, `features.py`, `profiles.py`, `split.py`; data notebooks `01_data*`; documentation, diagrams, data dictionary and dataset sheet |
 | [ALMA Omaima](https://github.com/yozng) | WP2 Isolation Forest | `src/detectors/iforest.py` and `notebooks/02_iforest.ipynb`, merged through [PR #1](https://github.com/J-Alahiane/projet4-sso-anomaly/pull/1) |
 | [GAAMOUSSI Fatimazohra](https://github.com/gaamoussifatimazohra) | WP3 Autoencoder | Branch `wp3-autoencoder` opened; no autoencoder code yet |
-| [EL-BAKKOURI Mohamed Amine](https://github.com/medAmineElbakk) | WP4 Evaluation | No commits yet |
+| [EL-BAKKOURI Mohamed Amine](https://github.com/medAmineElbakk) | WP4 Evaluation | Evaluation pipeline, performance metrics, Isolation Forest comparison, random baseline, error analysis and visualizations; branch `wp4-evaluation`, PR #2. |
 
 Updated on 8 December 2026 from the commit history.
 
