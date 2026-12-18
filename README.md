@@ -5,8 +5,8 @@
 ![pandas](https://img.shields.io/badge/pandas-150458?logo=pandas&logoColor=white)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?logo=scikitlearn&logoColor=white)
 ![Google Colab](https://img.shields.io/badge/Google%20Colab-F9AB00?logo=googlecolab&logoColor=white)
-![TensorFlow (planned)](https://img.shields.io/badge/TensorFlow-planned-lightgrey?logo=tensorflow&logoColor=white)
-![Keras (planned)](https://img.shields.io/badge/Keras-planned-lightgrey?logo=keras&logoColor=white)
+![TensorFlow](https://img.shields.io/badge/TensorFlow-FF6F00?logo=tensorflow&logoColor=white)
+![Keras](https://img.shields.io/badge/Keras-D00000?logo=keras&logoColor=white)
 ![Keycloak (planned)](https://img.shields.io/badge/Keycloak-planned-lightgrey?logo=keycloak&logoColor=white)
 ![Docker (planned)](https://img.shields.io/badge/Docker-planned-lightgrey?logo=docker&logoColor=white)
 ![Flask (planned)](https://img.shields.io/badge/Flask-planned-lightgrey?logo=flask&logoColor=white)
@@ -20,10 +20,12 @@ behavioural profile per session, to be scored by an Isolation Forest and an auto
 
 <sub>Icons from Simple Icons. Logos are trademarks of their owners.</sub>
 
-> **Status, 8 December 2026.** The data part is built and tested: generator, nine session features,
-> split and scaling, data dictionary and dataset sheet. The Isolation Forest code is merged; its
-> notebook cells have no saved results yet. **The autoencoder and the evaluation can start now.** They
-> are not built yet, nor is the Keycloak lab. There are no detection results.
+> **Status, 18 December 2026.** The data part, the Isolation Forest, the autoencoder and the evaluation
+> code are all merged on `main`. A first comparison is in [`results/`](results/): on the test set
+> (5 seeds, 5% alert budget) the autoencoder reaches F1 0.66 and the enriched Isolation Forest 0.61,
+> against 0.24 for the login-only Isolation Forest. **Still missing:** the Keycloak lab and the two Flask
+> applications, saved outputs in notebooks `03` and `04`, and the final report. These are synthetic
+> data results; they show the pipeline works, not real-world detection quality.
 
 **Contents:** [Start your part](#start-your-part) · [How it works](#how-it-works) ·
 [What has been built](#what-has-been-built-and-how) · [Architecture](#architecture) ·
@@ -72,8 +74,7 @@ Columns: `n_logins`, `fail_ratio`, `n_apps`, `n_resources`, `n_requests`, `deny_
 
 ### 3. The shared detector contract
 
-Both detectors expose the same two methods. The course guide places the base class in
-`src/detectors/base.py`, which **does not exist yet**: whoever starts first adds it.
+Both detectors expose the same two methods, defined by the base class in `src/detectors/base.py`.
 
 | Method | Contract |
 |---|---|
@@ -220,18 +221,18 @@ flowchart LR
   R["Raw files<br/>idp_events · app_events · schedule"]
   L["labels.csv (kept apart)"]
   P["profiles.py · split.py"]
-  I["Isolation Forest (code merged)"]
-  A["Autoencoder 9-4-2-4-9 (planned)"]
-  E["evaluate.py (planned)"]
+  I["Isolation Forest (merged)"]
+  A["Autoencoder 9-4-3-4-9 (merged)"]
+  E["evaluate.py (merged)"]
   G --> R
   K -.-> R
   G --> L
   R --> P
-  P -.-> I
-  P -.-> A
-  I -.-> E
-  A -.-> E
-  L -.-> E
+  P --> I
+  P --> A
+  I --> E
+  A --> E
+  L --> E
 ```
 
 </details>
@@ -239,15 +240,17 @@ flowchart LR
 | Component | Use | State |
 |---|---|---|
 | Python, NumPy, pandas | Generator and features | In use |
-| scikit-learn | Scaling and Isolation Forest; metrics later | In use |
+| scikit-learn | Scaling, Isolation Forest and metrics | In use |
 | matplotlib | Plots | In use |
 | Google Colab | Execution | In use |
-| TensorFlow and Keras | Autoencoder | Planned |
+| TensorFlow and Keras | Autoencoder | In use |
 | Keycloak, Docker, Flask | Phase 2 lab | Planned |
 
 ```
-src/          synth.py · features.py · profiles.py · split.py · detectors/iforest.py
-notebooks/    one notebook per step
+src/          synth.py · features.py · profiles.py · split.py · evaluate.py · detectors/ (base, iforest, autoencoder)
+notebooks/    one notebook per step (01 data, 02 iforest, 03 autoencoder, 04 evaluation)
+results/      metrics, figures and scores from the evaluation and the autoencoder
+tests/        test_evaluate.py
 docs/         pages 01 to 11, diagrams, screenshots
 docs/team/    one detailed work guide per member
 data/         generated when the code runs, not committed
@@ -260,11 +263,25 @@ data/         generated when the code runs, not committed
 | Company, sessions, schedule, stories | Jihad | Done |
 | Features, split and scaling | Jihad | Done |
 | Data dictionary and dataset sheet | Jihad | Done |
-| Detector base class | First detector author | To do |
-| Isolation Forest | Omaima | Code merged ([PR #1](https://github.com/J-Alahiane/projet4-sso-anomaly/pull/1)), results to come |
-| Autoencoder | Fatim Zahra | To do |
-| Evaluation framework | Amin | To do |
+| Detector base class | Shared | Done (`src/detectors/base.py`) |
+| Isolation Forest | Omaima | Done ([PR #1](https://github.com/J-Alahiane/projet4-sso-anomaly/pull/1)); notebook `02` has only part of its outputs saved |
+| Autoencoder | Fatim Zahra | Code, tuning and explanations merged on `main`; notebook `03` has no saved outputs |
+| Evaluation framework | Amin | Done ([PR #2](https://github.com/J-Alahiane/projet4-sso-anomaly/pull/2)); notebook `04` has no saved outputs |
+| Final report and presentation | All | To do |
 | Phase 2: Keycloak lab and two Flask applications | To assign | To do |
+
+### First results (test set, mean of 5 seeds, 5% alert budget)
+
+Copied from [`results/metrics_summary.csv`](results/metrics_summary.csv), not recomputed here.
+
+| Detector | Precision | Recall | F1 | Alerts on legit novelty |
+|---|---|---|---|---|
+| Isolation Forest, login features | 0.23 | 0.25 | 0.24 | 4% |
+| Isolation Forest, enriched | 0.50 | 0.77 | 0.61 | 6% |
+| Autoencoder, enriched | 0.53 | 0.88 | 0.66 | 18% |
+
+Application logs add a lot over login logs alone. The autoencoder finds more unusual sessions but also
+alerts more on legitimate novelty (new client, promotion). The test set holds only 36 unusual sessions.
 
 ## Problems met, and how they were solved
 
@@ -307,7 +324,7 @@ Also open: who builds the Keycloak lab, and which licence to use.
 | 2 | [The company](docs/02-company.md) | Reference architecture of the firm: departments, roles, pages, access rights, shifts, logs, Keycloak mapping |
 | 3 | [Session simulation](docs/03-sessions.md) | Assumptions, shifts, an example, scenarios |
 | 4 | [Features](docs/04-features.md) | The nine features and `off_shift` |
-| 5 | [Detectors](docs/05-detectors.md) | Isolation Forest and autoencoder (planned) |
+| 5 | [Detectors](docs/05-detectors.md) | Isolation Forest and autoencoder |
 | 6 | [Evaluation](docs/06-evaluation.md) | Alert budget, split, experiments |
 | 7 | [Tests and results](docs/07-tests-and-results.md) | The checks and the generated data |
 | 8 | [Decisions and limits](docs/08-decisions-and-limits.md) | Open decisions and what the project cannot show |
@@ -327,9 +344,9 @@ Systems. Mini-project on unsupervised learning (Pr. A. Chhaybi), academic year 2
 |---|---|---|
 | [ALAHIANE Jihad Mohamed](https://github.com/J-Alahiane) | WP1 data | Generator `src/synth.py`, `features.py`, `profiles.py`, `split.py`; data notebooks `01_data*`; documentation, diagrams, data dictionary and dataset sheet |
 | [ALMA Omaima](https://github.com/yozng) | WP2 Isolation Forest | `src/detectors/iforest.py` and `notebooks/02_iforest.ipynb`, merged through [PR #1](https://github.com/J-Alahiane/projet4-sso-anomaly/pull/1) |
-| [GAAMOUSSI Fatimazohra](https://github.com/gaamoussifatimazohra) | WP3 Autoencoder | Branch `wp3-autoencoder` opened; no autoencoder code yet |
+| [GAAMOUSSI Fatimazohra](https://github.com/gaamoussifatimazohra) | WP3 Autoencoder | `src/detectors/autoencoder.py`, tuning, explanation and visualisation scripts, `notebooks/03_autoencoder.ipynb`, `results/autoencoder/`; merged from branch `wp3-autoencoder` |
 | [EL-BAKKOURI Mohamed Amine](https://github.com/medAmineElbakk) | WP4 Evaluation | Evaluation pipeline, performance metrics, Isolation Forest comparison, random baseline, error analysis and visualizations; branch `wp4-evaluation`, PR #2. |
 
-Updated on 8 December 2026 from the commit history.
+Updated on 18 December 2026 from the commit history.
 
 Built for education. All users, companies and data are invented.
