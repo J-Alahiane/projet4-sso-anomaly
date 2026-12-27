@@ -14,7 +14,7 @@ disagree, the code wins and this page must be fixed.
 | Clients | 20 (`c01` to `c20`), each with 5 workpapers and 3 reports |
 | Working hours | Day shift for most staff; the SOC covers 24 hours in three shifts |
 | Simulated period | 60 days from 7 December 2026, one run per day, seed 1 |
-| Status | Simulated in Phase 1. The Keycloak lab (Phase 2) is planned and not built |
+| Status | Simulated in Phase 1. Built in Keycloak in Phase 2, see [the lab page](12-phase2-lab.md) |
 
 ## Overview
 
@@ -192,10 +192,9 @@ From day 37 on, the generator adds unusual sessions (12 per story in validation,
 A failed login has no session key. When profiles are built, it is attached to the same user's next login
 if that comes within 15 minutes. Full definitions are in the [data dictionary](10-data-dictionary.md).
 
-## Phase 2: mapping to a Keycloak lab (proposal)
+## Phase 2: mapping to the Keycloak lab
 
-Nobody is assigned to the lab yet. If it is built, this mapping keeps it consistent with the simulated
-data:
+The [lab](12-phase2-lab.md) follows this mapping, which keeps it consistent with the simulated data:
 
 | Simulated | In Keycloak |
 |---|---|
@@ -203,12 +202,11 @@ data:
 | `app_hr`, `app_docs` | Two OpenID Connect clients with those client IDs |
 | 16 roles | Realm roles with the same names |
 | 8 departments | Groups |
-| Client wall | Checked by the application from a per-user list of clients (or one group per client) |
+| Client wall | Checked by the application from one group per client |
 | Identity logs | User events saved for `LOGIN`, `LOGIN_ERROR` and `LOGOUT` |
 
 Keycloak also records token events (`CODE_TO_TOKEN`, `REFRESH_TOKEN`) that the simulation does not
-generate. The applications would also have to log each request with its status, as `app_events.csv`
-does.
+generate. The applications log each request with its status, as in `app_events.csv`.
 
 ## Result of the run
 

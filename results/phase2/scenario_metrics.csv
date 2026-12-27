@@ -1,0 +1,106 @@
+experiment,seed,label,scenario,sessions,alerts,alert_rate
+IF - login only,0,atypical,curious_insider,12,1,0.08333333333333333
+IF - login only,0,atypical,mass_collection,12,0,0.0
+IF - login only,0,atypical,stolen_account,9,3,0.3333333333333333
+IF - login only,0,atypical,stolen_account_careful,3,0,0.0
+IF - login only,0,legit_novelty,new_client,18,4,0.2222222222222222
+IF - login only,0,legit_novelty,promotion,4,0,0.0
+IF - login only,0,normal,normal,296,26,0.08783783783783784
+IF - login only,1,atypical,curious_insider,12,1,0.08333333333333333
+IF - login only,1,atypical,mass_collection,12,0,0.0
+IF - login only,1,atypical,stolen_account,9,4,0.4444444444444444
+IF - login only,1,atypical,stolen_account_careful,3,0,0.0
+IF - login only,1,legit_novelty,new_client,18,5,0.2777777777777778
+IF - login only,1,legit_novelty,promotion,4,0,0.0
+IF - login only,1,normal,normal,296,26,0.08783783783783784
+IF - login only,2,atypical,curious_insider,12,1,0.08333333333333333
+IF - login only,2,atypical,mass_collection,12,0,0.0
+IF - login only,2,atypical,stolen_account,9,3,0.3333333333333333
+IF - login only,2,atypical,stolen_account_careful,3,0,0.0
+IF - login only,2,legit_novelty,new_client,18,4,0.2222222222222222
+IF - login only,2,legit_novelty,promotion,4,0,0.0
+IF - login only,2,normal,normal,296,25,0.08445945945945946
+IF - login only,3,atypical,curious_insider,12,1,0.08333333333333333
+IF - login only,3,atypical,mass_collection,12,0,0.0
+IF - login only,3,atypical,stolen_account,9,3,0.3333333333333333
+IF - login only,3,atypical,stolen_account_careful,3,0,0.0
+IF - login only,3,legit_novelty,new_client,18,4,0.2222222222222222
+IF - login only,3,legit_novelty,promotion,4,0,0.0
+IF - login only,3,normal,normal,296,25,0.08445945945945946
+IF - login only,4,atypical,curious_insider,12,1,0.08333333333333333
+IF - login only,4,atypical,mass_collection,12,0,0.0
+IF - login only,4,atypical,stolen_account,9,3,0.3333333333333333
+IF - login only,4,atypical,stolen_account_careful,3,0,0.0
+IF - login only,4,legit_novelty,new_client,18,4,0.2222222222222222
+IF - login only,4,legit_novelty,promotion,4,0,0.0
+IF - login only,4,normal,normal,296,26,0.08783783783783784
+IF - enriched,0,atypical,curious_insider,12,6,0.5
+IF - enriched,0,atypical,mass_collection,12,10,0.8333333333333334
+IF - enriched,0,atypical,stolen_account,9,7,0.7777777777777778
+IF - enriched,0,atypical,stolen_account_careful,3,0,0.0
+IF - enriched,0,legit_novelty,new_client,18,0,0.0
+IF - enriched,0,legit_novelty,promotion,4,1,0.25
+IF - enriched,0,normal,normal,296,14,0.0472972972972973
+IF - enriched,1,atypical,curious_insider,12,6,0.5
+IF - enriched,1,atypical,mass_collection,12,0,0.0
+IF - enriched,1,atypical,stolen_account,9,7,0.7777777777777778
+IF - enriched,1,atypical,stolen_account_careful,3,0,0.0
+IF - enriched,1,legit_novelty,new_client,18,0,0.0
+IF - enriched,1,legit_novelty,promotion,4,1,0.25
+IF - enriched,1,normal,normal,296,12,0.04054054054054054
+IF - enriched,2,atypical,curious_insider,12,6,0.5
+IF - enriched,2,atypical,mass_collection,12,0,0.0
+IF - enriched,2,atypical,stolen_account,9,7,0.7777777777777778
+IF - enriched,2,atypical,stolen_account_careful,3,0,0.0
+IF - enriched,2,legit_novelty,new_client,18,0,0.0
+IF - enriched,2,legit_novelty,promotion,4,1,0.25
+IF - enriched,2,normal,normal,296,12,0.04054054054054054
+IF - enriched,3,atypical,curious_insider,12,7,0.5833333333333334
+IF - enriched,3,atypical,mass_collection,12,2,0.16666666666666666
+IF - enriched,3,atypical,stolen_account,9,7,0.7777777777777778
+IF - enriched,3,atypical,stolen_account_careful,3,0,0.0
+IF - enriched,3,legit_novelty,new_client,18,0,0.0
+IF - enriched,3,legit_novelty,promotion,4,1,0.25
+IF - enriched,3,normal,normal,296,12,0.04054054054054054
+IF - enriched,4,atypical,curious_insider,12,7,0.5833333333333334
+IF - enriched,4,atypical,mass_collection,12,7,0.5833333333333334
+IF - enriched,4,atypical,stolen_account,9,7,0.7777777777777778
+IF - enriched,4,atypical,stolen_account_careful,3,0,0.0
+IF - enriched,4,legit_novelty,new_client,18,0,0.0
+IF - enriched,4,legit_novelty,promotion,4,1,0.25
+IF - enriched,4,normal,normal,296,13,0.04391891891891892
+AE - enriched,0,atypical,curious_insider,12,10,0.8333333333333334
+AE - enriched,0,atypical,mass_collection,12,12,1.0
+AE - enriched,0,atypical,stolen_account,9,8,0.8888888888888888
+AE - enriched,0,atypical,stolen_account_careful,3,0,0.0
+AE - enriched,0,legit_novelty,new_client,18,0,0.0
+AE - enriched,0,legit_novelty,promotion,4,1,0.25
+AE - enriched,0,normal,normal,296,8,0.02702702702702703
+AE - enriched,1,atypical,curious_insider,12,10,0.8333333333333334
+AE - enriched,1,atypical,mass_collection,12,12,1.0
+AE - enriched,1,atypical,stolen_account,9,8,0.8888888888888888
+AE - enriched,1,atypical,stolen_account_careful,3,1,0.3333333333333333
+AE - enriched,1,legit_novelty,new_client,18,0,0.0
+AE - enriched,1,legit_novelty,promotion,4,2,0.5
+AE - enriched,1,normal,normal,296,8,0.02702702702702703
+AE - enriched,2,atypical,curious_insider,12,11,0.9166666666666666
+AE - enriched,2,atypical,mass_collection,12,12,1.0
+AE - enriched,2,atypical,stolen_account,9,8,0.8888888888888888
+AE - enriched,2,atypical,stolen_account_careful,3,1,0.3333333333333333
+AE - enriched,2,legit_novelty,new_client,18,0,0.0
+AE - enriched,2,legit_novelty,promotion,4,1,0.25
+AE - enriched,2,normal,normal,296,9,0.030405405405405407
+AE - enriched,3,atypical,curious_insider,12,11,0.9166666666666666
+AE - enriched,3,atypical,mass_collection,12,12,1.0
+AE - enriched,3,atypical,stolen_account,9,8,0.8888888888888888
+AE - enriched,3,atypical,stolen_account_careful,3,1,0.3333333333333333
+AE - enriched,3,legit_novelty,new_client,18,0,0.0
+AE - enriched,3,legit_novelty,promotion,4,1,0.25
+AE - enriched,3,normal,normal,296,12,0.04054054054054054
+AE - enriched,4,atypical,curious_insider,12,10,0.8333333333333334
+AE - enriched,4,atypical,mass_collection,12,12,1.0
+AE - enriched,4,atypical,stolen_account,9,8,0.8888888888888888
+AE - enriched,4,atypical,stolen_account_careful,3,0,0.0
+AE - enriched,4,legit_novelty,new_client,18,0,0.0
+AE - enriched,4,legit_novelty,promotion,4,0,0.0
+AE - enriched,4,normal,normal,296,2,0.006756756756756757

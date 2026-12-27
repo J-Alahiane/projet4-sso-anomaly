@@ -15,7 +15,7 @@ the project joins them with application logs.
 | Phase | Data source | Goal | State |
 |---|---|---|---|
 | 1 | Synthetic generator (`src/synth.py`) | Build and test the whole pipeline | In progress |
-| 2 | Keycloak lab with two Flask applications | Run the same code on lab logs | Not started |
+| 2 | Keycloak lab with two Flask applications | Run the same code on lab logs | Done, see [the lab page](12-phase2-lab.md) |
 
 Only the input files change between the phases, so their format is fixed now.
 

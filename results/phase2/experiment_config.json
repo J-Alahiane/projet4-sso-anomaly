@@ -1,0 +1,103 @@
+{
+  "budget": 0.05,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "iforest": {
+    "baseline": {
+      "n_estimators": 100,
+      "max_samples": 256,
+      "max_features": 0.5
+    },
+    "enriched": {
+      "n_estimators": 200,
+      "max_samples": 256,
+      "max_features": 0.5
+    }
+  },
+  "autoencoder": {
+    "hidden": 4,
+    "latent": 3,
+    "batch_size": 16,
+    "learning_rate": 0.001,
+    "epochs": 500,
+    "patience": 20
+  },
+  "mode": "all",
+  "days": {
+    "warmup": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "train": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "val": [
+      19,
+      20,
+      21,
+      22,
+      23,
+      24
+    ],
+    "test": [
+      25,
+      26,
+      27,
+      28,
+      29,
+      30
+    ]
+  },
+  "feature_sets": {
+    "baseline": [
+      "n_logins",
+      "fail_ratio",
+      "idp_duration_s"
+    ],
+    "enriched": [
+      "n_logins",
+      "fail_ratio",
+      "n_apps",
+      "n_resources",
+      "n_requests",
+      "deny_ratio",
+      "new_resource_ratio",
+      "duration_s",
+      "off_shift"
+    ]
+  },
+  "holdout_app": null,
+  "holdout_scenario": null,
+  "threshold_rule": "np.quantile(legitimate validation scores, 1-budget); score >= threshold",
+  "data_root": "C:\\Users\\jihad\\Desktop\\TP AI\\PROJET AI\\projet4\\data\\lab",
+  "keras_backend": "tensorflow",
+  "package_versions": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.10.0",
+    "matplotlib": "3.11.2",
+    "keras": "3.16.0",
+    "tensorflow": "2.22.1",
+    "jax": null
+  }
+}

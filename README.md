@@ -7,9 +7,8 @@
 ![Google Colab](https://img.shields.io/badge/Google%20Colab-F9AB00?logo=googlecolab&logoColor=white)
 ![TensorFlow](https://img.shields.io/badge/TensorFlow-FF6F00?logo=tensorflow&logoColor=white)
 ![Keras](https://img.shields.io/badge/Keras-D00000?logo=keras&logoColor=white)
-![Keycloak (planned)](https://img.shields.io/badge/Keycloak-planned-lightgrey?logo=keycloak&logoColor=white)
-![Docker (planned)](https://img.shields.io/badge/Docker-planned-lightgrey?logo=docker&logoColor=white)
-![Flask (planned)](https://img.shields.io/badge/Flask-planned-lightgrey?logo=flask&logoColor=white)
+![Keycloak](https://img.shields.io/badge/Keycloak-4D4D4D?logo=keycloak&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-000000?logo=flask&logoColor=white)
 
 A login through single sign-on can be perfectly valid and still be followed by behaviour that is not
 normal for that user. This project turns identity-provider events and application logs into one
@@ -20,12 +19,13 @@ behavioural profile per session, to be scored by an Isolation Forest and an auto
 
 <sub>Icons from Simple Icons. Logos are trademarks of their owners.</sub>
 
-> **Status, 18 December 2026.** The data part, the Isolation Forest, the autoencoder and the evaluation
+> **Status, 27 December 2026.** The data part, the Isolation Forest, the autoencoder and the evaluation
 > code are all merged on `main`. A first comparison is in [`results/`](results/): on the test set
 > (5 seeds, 5% alert budget) the autoencoder reaches F1 0.66 and the enriched Isolation Forest 0.61,
-> against 0.24 for the login-only Isolation Forest. **Still missing:** the Keycloak lab and the two Flask
-> applications, saved outputs in notebooks `03` and `04`, and the final report. These are synthetic
-> data results; they show the pipeline works, not real-world detection quality.
+> against 0.24 for the login-only Isolation Forest. The [Phase 2 lab](docs/12-phase2-lab.md)
+> (Keycloak and two Flask applications) runs and its logs went through the same code. **Still missing:**
+> saved outputs in notebooks `03` and `04`, and the final report. All behaviour is scripted; the results
+> show the pipeline works, not real-world detection quality.
 
 **Contents:** [Start your part](#start-your-part) · [How it works](#how-it-works) ·
 [What has been built](#what-has-been-built-and-how) · [Architecture](#architecture) ·
@@ -217,7 +217,7 @@ The picture of the whole system, with the tools, is [at the top of this page](#s
 ```mermaid
 flowchart LR
   G["Phase 1: synth.py"]
-  K["Phase 2: Keycloak + app_hr + app_docs (planned)"]
+  K["Phase 2: Keycloak + app_hr + app_docs"]
   R["Raw files<br/>idp_events · app_events · schedule"]
   L["labels.csv (kept apart)"]
   P["profiles.py · split.py"]
@@ -225,7 +225,7 @@ flowchart LR
   A["Autoencoder 9-4-3-4-9 (merged)"]
   E["evaluate.py (merged)"]
   G --> R
-  K -.-> R
+  K --> R
   G --> L
   R --> P
   P --> I
@@ -244,14 +244,15 @@ flowchart LR
 | matplotlib | Plots | In use |
 | Google Colab | Execution | In use |
 | TensorFlow and Keras | Autoencoder | In use |
-| Keycloak, Docker, Flask | Phase 2 lab | Planned |
+| Keycloak, Java 21, Flask | Phase 2 lab | In use |
 
 ```
 src/          synth.py · features.py · profiles.py · split.py · evaluate.py · detectors/ (base, iforest, autoencoder)
+lab/          Phase 2: Keycloak setup, the two applications, replay, log export, screenshots
 notebooks/    one notebook per step (01 data, 02 iforest, 03 autoencoder, 04 evaluation)
 results/      metrics, figures and scores from the evaluation and the autoencoder
-tests/        test_evaluate.py
-docs/         pages 01 to 11, diagrams, screenshots
+tests/        test_evaluate.py · test_lab.py
+docs/         pages 01 to 12, diagrams, screenshots
 docs/team/    one detailed work guide per member
 data/         generated when the code runs, not committed
 ```
@@ -268,7 +269,7 @@ data/         generated when the code runs, not committed
 | Autoencoder | Fatim Zahra | Code, tuning and explanations merged on `main`; notebook `03` has no saved outputs |
 | Evaluation framework | Amin | Done ([PR #2](https://github.com/J-Alahiane/projet4-sso-anomaly/pull/2)); notebook `04` has no saved outputs |
 | Final report and presentation | All | To do |
-| Phase 2: Keycloak lab and two Flask applications | To assign | To do |
+| Phase 2: Keycloak lab and two Flask applications | Jihad | Done, see [the lab page](docs/12-phase2-lab.md) |
 
 ### First results (test set, mean of 5 seeds, 5% alert budget)
 
@@ -282,6 +283,18 @@ Copied from [`results/metrics_summary.csv`](results/metrics_summary.csv), not re
 
 Application logs add a lot over login logs alone. The autoencoder finds more unusual sessions but also
 alerts more on legitimate novelty (new client, promotion). The test set holds only 36 unusual sessions.
+
+### Results on the Keycloak lab logs
+
+Recall, same method. The middle column is the lab's 30 days with generated logs, for a fair comparison.
+
+| Detector | Phase 1 (60 days) | Same 30 days, synthetic | Keycloak lab (30 days) |
+|---|---|---|---|
+| Isolation Forest, login features | 0.25 | 0.11 | 0.12 |
+| Isolation Forest, enriched | 0.77 | 0.62 | 0.48 |
+| Autoencoder, enriched | 0.88 | 0.86 | 0.86 |
+
+Details, false alerts and screenshots: [Phase 2 lab](docs/12-phase2-lab.md).
 
 ## Problems met, and how they were solved
 
@@ -303,7 +316,7 @@ More in [Troubleshooting](docs/09-troubleshooting.md).
 | Extra raw file `schedule.csv` | Three raw files |
 | `load_splits` returns a dictionary | Five returned objects |
 
-Also open: who builds the Keycloak lab, and which licence to use.
+Also open: which licence to use.
 
 ## Limits to know before using the data
 
@@ -331,6 +344,7 @@ Also open: who builds the Keycloak lab, and which licence to use.
 | 9 | [Troubleshooting](docs/09-troubleshooting.md) | Problems met, with fixes |
 | 10 | [Data dictionary](docs/10-data-dictionary.md) | Every file and variable, with rules and edge cases |
 | 11 | [Dataset sheet](docs/11-dataset-sheet.md) | Origin, composition, labels, exclusions, limits, use |
+| 12 | [Phase 2 lab](docs/12-phase2-lab.md) | Keycloak and the two applications, screenshots, results on lab logs |
 
 ## Authors
 

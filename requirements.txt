@@ -6,3 +6,7 @@ tensorflow
 keras
 jupyterlab
 seaborn
+flask
+authlib
+requests
+waitress
