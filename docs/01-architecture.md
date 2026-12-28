@@ -14,8 +14,8 @@ the project joins them with application logs.
 
 | Phase | Data source | Goal | State |
 |---|---|---|---|
-| 1 | Synthetic generator (`src/synth.py`) | Build and test the whole pipeline | In progress |
-| 2 | Keycloak lab with two Flask applications | Run the same code on lab logs | Done, see [the lab page](12-phase2-lab.md) |
+| 1 | Synthetic generator (`src/synth.py`) | Build and test the whole pipeline | Done |
+| 2 | Keycloak lab with two Flask applications | Run the same code on lab logs | Done, see [Phase 2](phase2/README.md) |
 
 Only the input files change between the phases, so their format is fixed now.
 
@@ -48,9 +48,9 @@ A failed login has no session yet, so its `session_key` is empty.
 | `src/features.py` | Feature names, `off_shift` | Jihad | Done |
 | `src/profiles.py` | Raw events to one row per session | Jihad | Done |
 | `src/split.py` | Split by run, scaling | Jihad | Done |
-| `src/detectors/iforest.py` | Isolation Forest | Omaima | Code merged, results to come |
-| `src/detectors/autoencoder.py` | Autoencoder | Fatim Zahra | To do |
-| `src/evaluate.py` | Thresholds, metrics, plots | Amin | To do |
+| `src/detectors/iforest.py` | Isolation Forest | Omaima | Done |
+| `src/detectors/autoencoder.py` | Autoencoder | Fatim Zahra | Done |
+| `src/evaluate.py` | Thresholds, metrics, plots | Amin | Done |
 
 ## Rules that protect the results
 

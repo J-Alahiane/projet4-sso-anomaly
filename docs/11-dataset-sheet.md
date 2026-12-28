@@ -7,7 +7,7 @@
 | Point | Answer |
 |---|---|
 | Name | Atlas Advisory Group sessions (the firm is invented) |
-| Origin | **Synthetic**, from [`src/synth.py`](../src/synth.py), seed 1, 60 days. A Keycloak lab (Phase 2) is planned and not built |
+| Origin | **Synthetic**, from [`src/synth.py`](../src/synth.py), seed 1, 60 days. The logs of the [Keycloak lab](phase2/README.md) are a separate dataset, seed 2, 30 days |
 | Authors | ALAHIANE Jihad Mohamed (data), for the group project listed in the [README](../README.md) |
 | Purpose | Build and compare unsupervised detectors of unusual access after a valid single sign-on login |
 | Real people | None. All users, clients and events are invented |

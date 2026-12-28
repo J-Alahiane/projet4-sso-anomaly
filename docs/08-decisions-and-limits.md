@@ -8,7 +8,7 @@
 |---|---|---|
 | 80 users instead of the guide's example of 8 to 15 | A realistic company with real departments | 80 Keycloak accounts in Phase 2 |
 | Ninth feature off_shift | The guide's eight features ignore the time of day | Model input size 9; to confirm with the professor |
-| Schedule file as a new raw input | off_shift needs the planned hours | The Phase 2 lab must provide it |
+| Schedule file as a new raw input | off_shift needs the planned hours | The Phase 2 lab provides it from its plan |
 | Cold start: days 1 to 7 are warm-up | In a user's first sessions everything is new | 385 sessions left out of the split |
 | Failed logins attached within 15 minutes | They carry no session key | Changes fail_ratio |
 | log(1 + x) on four long-tailed columns | A few very large sessions would dominate | Changes distances and errors |

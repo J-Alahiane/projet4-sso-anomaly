@@ -14,7 +14,7 @@ disagree, the code wins and this page must be fixed.
 | Clients | 20 (`c01` to `c20`), each with 5 workpapers and 3 reports |
 | Working hours | Day shift for most staff; the SOC covers 24 hours in three shifts |
 | Simulated period | 60 days from 7 December 2026, one run per day, seed 1 |
-| Status | Simulated in Phase 1. Built in Keycloak in Phase 2, see [the lab page](12-phase2-lab.md) |
+| Status | Simulated in Phase 1. Built in Keycloak in Phase 2, see [Phase 2](phase2/README.md) |
 
 ## Overview
 
@@ -194,7 +194,7 @@ if that comes within 15 minutes. Full definitions are in the [data dictionary](1
 
 ## Phase 2: mapping to the Keycloak lab
 
-The [lab](12-phase2-lab.md) follows this mapping, which keeps it consistent with the simulated data:
+The [lab](phase2/README.md) follows this mapping, which keeps it consistent with the simulated data:
 
 | Simulated | In Keycloak |
 |---|---|

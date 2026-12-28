@@ -15,20 +15,21 @@ normal for that user. This project turns identity-provider events and applicatio
 behavioural profile per session, to be scored by an Isolation Forest and an autoencoder. It runs on
 **synthetic data** from an invented 80-user consulting firm.
 
-![Architecture and technologies: generator and planned lab, raw CSV files, profiles and split, Isolation Forest and autoencoder, evaluation](docs/diagrams/architecture.png)
+![Architecture and technologies: generator and Keycloak lab, raw CSV files, profiles and split, Isolation Forest and autoencoder, evaluation](docs/diagrams/architecture.png)
 
 <sub>Icons from Simple Icons. Logos are trademarks of their owners.</sub>
 
 > **Status, 27 December 2026.** The data part, the Isolation Forest, the autoencoder and the evaluation
-> code are all merged on `main`. A first comparison is in [`results/`](results/): on the test set
+> code are all built. A first comparison is in [`results/`](results/): on the test set
 > (5 seeds, 5% alert budget) the autoencoder reaches F1 0.66 and the enriched Isolation Forest 0.61,
-> against 0.24 for the login-only Isolation Forest. The [Phase 2 lab](docs/12-phase2-lab.md)
+> against 0.24 for the login-only Isolation Forest. The [Phase 2 lab](docs/phase2/README.md)
 > (Keycloak and two Flask applications) runs and its logs went through the same code. **Still missing:**
 > saved outputs in notebooks `03` and `04`, and the final report. All behaviour is scripted; the results
 > show the pipeline works, not real-world detection quality.
 
 **Contents:** [Start your part](#start-your-part) · [How it works](#how-it-works) ·
-[What has been built](#what-has-been-built-and-how) · [Architecture](#architecture) ·
+[What has been built](#what-has-been-built-and-how) · [Phase 2](#phase-2-the-keycloak-lab) ·
+[Architecture](#architecture) ·
 [Problems met](#problems-met-and-how-they-were-solved) · [To confirm](#decisions-to-confirm) ·
 [Limits](#limits-to-know-before-using-the-data) · [Documentation](#documentation)
 
@@ -103,7 +104,7 @@ alerts = test_scores >= threshold                   # the threshold is never cha
 
 ## How it works
 
-The target design, end to end. Steps 1 to 3 exist on synthetic data.
+The design, end to end. It runs on synthetic data (Phase 1) and on the Keycloak lab (Phase 2).
 
 ![From login to analyst: log in, collect, profile, detect, decide, review](docs/diagrams/session-pipeline.png)
 
@@ -207,6 +208,23 @@ the raw files, client wall respected, hand-written sessions give the expected fe
 sessions never change earlier rows, no day in two sets, scaler fitted on train only.
 All pass: [Tests and results](docs/07-tests-and-results.md).
 
+## Phase 2: the Keycloak lab
+
+The same company, with real logins. A script plays the 80 users over HTTP against a Keycloak server and
+two Flask applications, and the logs go through the unchanged Phase 1 code. In total 1,696 sessions were
+played over 30 company days, without a failure.
+
+![Phase 2 architecture: replay, Keycloak, two Flask applications, log export, Phase 1 code](docs/diagrams/phase2-architecture.png)
+
+| Page | What it covers |
+|---|---|
+| [Overview](docs/phase2/README.md) | The lab in numbers and the main result |
+| [Architecture](docs/phase2/01-architecture.md) | The parts, one login step by step, log formats |
+| [Setup and run](docs/phase2/02-setup-and-run.md) | Installation, commands, problems met |
+| [Screenshots](docs/phase2/03-screenshots.md) | The running lab in 16 steps |
+| [Results](docs/phase2/04-results.md) | Detection on the lab logs, compared with Phase 1 |
+| [Limits](docs/phase2/05-limits.md) | What the lab does not prove |
+
 ## Architecture
 
 The picture of the whole system, with the tools, is [at the top of this page](#sso-anomaly-detection-spotting-unusual-access-after-a-valid-login).
@@ -252,7 +270,8 @@ lab/          Phase 2: Keycloak setup, the two applications, replay, log export,
 notebooks/    one notebook per step (01 data, 02 iforest, 03 autoencoder, 04 evaluation)
 results/      metrics, figures and scores from the evaluation and the autoencoder
 tests/        test_evaluate.py · test_lab.py
-docs/         pages 01 to 12, diagrams, screenshots
+docs/         pages 01 to 11, diagrams, screenshots
+docs/phase2/  the Keycloak lab: architecture, setup, screenshots, results, limits
 docs/team/    one detailed work guide per member
 data/         generated when the code runs, not committed
 ```
@@ -269,7 +288,7 @@ data/         generated when the code runs, not committed
 | Autoencoder | Fatim Zahra | Code, tuning and explanations merged on `main`; notebook `03` has no saved outputs |
 | Evaluation framework | Amin | Done ([PR #2](https://github.com/J-Alahiane/projet4-sso-anomaly/pull/2)); notebook `04` has no saved outputs |
 | Final report and presentation | All | To do |
-| Phase 2: Keycloak lab and two Flask applications | Jihad | Done, see [the lab page](docs/12-phase2-lab.md) |
+| Phase 2: Keycloak lab and two Flask applications | Jihad | Done, see [Phase 2](docs/phase2/README.md) |
 
 ### First results (test set, mean of 5 seeds, 5% alert budget)
 
@@ -294,7 +313,7 @@ Recall, same method. The middle column is the lab's 30 days with generated logs,
 | Isolation Forest, enriched | 0.77 | 0.62 | 0.48 |
 | Autoencoder, enriched | 0.88 | 0.86 | 0.86 |
 
-Details, false alerts and screenshots: [Phase 2 lab](docs/12-phase2-lab.md).
+Details and false alerts: [Results on the lab logs](docs/phase2/04-results.md).
 
 ## Problems met, and how they were solved
 
@@ -321,7 +340,7 @@ Also open: which licence to use.
 ## Limits to know before using the data
 
 - Synthetic data tests the pipeline. It **cannot prove detection quality**.
-- `n_logins` is always 1 (all zeros after scaling), so the baseline really rests on `fail_ratio` and
+- In Phase 1, `n_logins` is always 1 (all zeros after scaling), so the baseline really rests on `fail_ratio` and
   `idp_duration_s`.
 - A careful intruder during the victim's shift leaves almost no trace. Only 3 such sessions are in
   validation and 3 in test.
@@ -344,7 +363,7 @@ Also open: which licence to use.
 | 9 | [Troubleshooting](docs/09-troubleshooting.md) | Problems met, with fixes |
 | 10 | [Data dictionary](docs/10-data-dictionary.md) | Every file and variable, with rules and edge cases |
 | 11 | [Dataset sheet](docs/11-dataset-sheet.md) | Origin, composition, labels, exclusions, limits, use |
-| 12 | [Phase 2 lab](docs/12-phase2-lab.md) | Keycloak and the two applications, screenshots, results on lab logs |
+| Phase 2 | [The Keycloak lab](docs/phase2/README.md) | Architecture, setup, screenshots, results, limits |
 
 ## Authors
 
