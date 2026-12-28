@@ -48,12 +48,12 @@ The archive does not include `data/`, so the first three scripts generate it. `-
 
 ## Recorded Phase 1 run (synthetic, seed 1, 60 days)
 
-The supplied WP4 results were generated with Python, scikit-learn and **Keras/JAX (CPU)** because TensorFlow was not installed in the execution environment. The model architecture and frozen WP3 hyperparameters were unchanged. Reproduce with TensorFlow for the team's canonical backend; exact AE values may differ. The test set had 679 sessions: 643 legitimate (619 normal, 24 novelty), 36 atypical, zero unlabeled. All six unit tests passed; random-control recall averaged 4.44% over five seeds.
+The results in `results/` were generated with scikit-learn and **Keras 3.12.0 on TensorFlow 2.20.0**, with the frozen WP3 hyperparameters (versions in `results/experiment_config.json`). Exact AE values may differ slightly with other versions. The test set had 679 sessions: 643 legitimate (619 normal, 24 novelty), 36 atypical, zero unlabeled. All six unit tests passed; random-control recall averaged 4.44% over five seeds.
 
 | Detector | Precision (%) | Recall (%) | F1 (%) | False alerts / 100 legitimate |
 |---|---:|---:|---:|---:|
 | IF login-only | 22.83 ± 1.75 | 25.00 ± 0.00 | 23.84 ± 0.93 | 4.76 ± 0.45 |
 | IF enriched | 50.17 ± 2.64 | 77.22 ± 11.52 | 60.69 ± 5.63 | 4.26 ± 0.30 |
-| AE enriched | 52.08 ± 1.51 | 85.00 ± 2.48 | 64.56 ± 1.19 | 4.39 ± 0.32 |
+| AE enriched | 52.91 ± 2.77 | 88.33 ± 1.24 | 66.16 ± 2.50 | 4.42 ± 0.45 |
 
-On this synthetic dataset, enriched IF gains 52.22 percentage points of recall over the baseline. AE gains 7.78 points over enriched IF, with lower seed variability but flags 11.67% of legitimate novelty sessions versus 5.83% for enriched IF. Actual validation false-alert rates were about 5.14–5.17 per 100 legitimate (quantile discretization/ties); this is a nominal rather than strict 5% cap. The results support the pipeline's expected behavior, not a claim of real-world superiority. The holdout hook was implemented but no independent Phase 2 dataset was supplied.
+On this synthetic dataset, enriched IF gains 52.22 percentage points of recall over the baseline. AE gains 11.11 points over enriched IF, with lower seed variability but flags 17.50% of legitimate novelty sessions versus 5.83% for enriched IF. Actual validation false-alert rates were about 5.14–5.17 per 100 legitimate (quantile discretization/ties); this is a nominal rather than strict 5% cap. The results support the pipeline's expected behavior, not a claim of real-world superiority. The holdout hook was implemented but not used. The same evaluation on the Phase 2 logs is in [Results on the lab logs](phase2/04-results.md).
