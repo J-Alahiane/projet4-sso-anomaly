@@ -1,0 +1,8 @@
+scenario,n_logins,fail_ratio,n_apps,n_resources,n_requests,deny_ratio,new_resource_ratio,duration_s,off_shift
+normal,0.0,0.7,16.9,21.7,10.8,9.0,13.5,25.8,1.6
+new_client,0.0,0.9,15.6,10.3,4.8,18.0,28.9,21.6,0.0
+promotion,0.0,0.2,7.2,5.6,3.0,27.1,47.7,9.3,0.0
+stolen_account,0.0,2.9,22.7,8.1,9.7,35.6,18.0,2.4,0.6
+stolen_account_careful,0.0,0.1,9.5,17.2,29.3,2.9,7.1,12.5,21.5
+curious_insider,0.0,0.8,18.0,8.2,5.8,39.0,23.6,4.2,0.4
+mass_collection,0.0,0.2,0.4,21.1,49.0,0.3,0.5,28.7,0.0

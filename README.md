@@ -19,12 +19,13 @@ behavioural profile per session, to be scored by an Isolation Forest and an auto
 
 <sub>Icons from Simple Icons. Logos are trademarks of their owners.</sub>
 
-> **Status, 27 December 2026.** The data part, the Isolation Forest, the autoencoder and the evaluation
+> **Status, 1 January 2027.** The data part, the Isolation Forest, the autoencoder and the evaluation
 > code are all built. A first comparison is in [`results/`](results/): on the test set
 > (5 seeds, 5% alert budget) the autoencoder reaches F1 0.66 and the enriched Isolation Forest 0.61,
 > against 0.24 for the login-only Isolation Forest. The [Phase 2 lab](docs/phase2/README.md)
-> (Keycloak and two Flask applications) runs and its logs went through the same code. **Still missing:**
-> saved outputs in notebooks `03` and `04`, and the final report. All behaviour is scripted; the results
+> (Keycloak and two Flask applications) runs and its logs went through the same code. The
+> [final report](report/rapport.pdf) is written (19 pages, in French). Notebooks `03` and `04` have no saved
+> outputs here. All behaviour is scripted; the results
 > show the pipeline works, not real-world detection quality.
 
 **Contents:** [Start your part](#start-your-part) · [How it works](#how-it-works) ·
@@ -42,7 +43,7 @@ The tested route is Google Colab. Open
 **Run all**. It contains all the data code, generates the data and leaves `splits["baseline"]` and
 `splits["enriched"]` ready. Add your cells below.
 
-From a clone of the repository (not yet tested on a personal computer):
+From a clone of the repository (tested on Windows 11 with Python 3.12):
 
 ```
 pip install -r requirements.txt
@@ -269,6 +270,7 @@ src/          synth.py · features.py · profiles.py · split.py · evaluate.py 
 lab/          Phase 2: Keycloak setup, the two applications, replay, log export, screenshots
 notebooks/    one notebook per step (01 data, 02 iforest, 03 autoencoder, 04 evaluation)
 results/      metrics, figures and scores from the evaluation and the autoencoder
+report/       final report, dataset sheet and AI architecture diagram (French PDFs), extra experiments
 tests/        test_evaluate.py · test_lab.py
 docs/         pages 01 to 11, diagrams, screenshots
 docs/phase2/  the Keycloak lab: architecture, setup, screenshots, results, limits
@@ -287,7 +289,7 @@ data/         generated when the code runs, not committed
 | Isolation Forest | Omaima | Done ([PR #1](https://github.com/J-Alahiane/projet4-sso-anomaly/pull/1)); notebook `02` has only part of its outputs saved |
 | Autoencoder | Fatim Zahra | Code, tuning and explanations merged on `main`; notebook `03` has no saved outputs |
 | Evaluation framework | Amin | Done ([PR #2](https://github.com/J-Alahiane/projet4-sso-anomaly/pull/2)); notebook `04` has no saved outputs |
-| Final report and presentation | All | To do |
+| Final report | All | Done: [`report/rapport.pdf`](report/rapport.pdf) |
 | Phase 2: Keycloak lab and two Flask applications | Jihad | Done, see [Phase 2](docs/phase2/README.md) |
 
 ### First results (test set, mean of 5 seeds, 5% alert budget)
@@ -314,6 +316,14 @@ Recall, same method. The middle column is the lab's 30 days with generated logs,
 | Autoencoder, enriched | 0.88 | 0.86 | 0.86 |
 
 Details and false alerts: [Results on the lab logs](docs/phase2/04-results.md).
+
+### Comparison with simpler methods
+
+The [report](report/rapport.pdf) also compares the detectors with PCA, LOF, a one-class SVM and a naive rule
+(largest absolute standardised value). With the nine features in Phase 1, PCA and the naive rule both reach a
+recall of 0.89, the same level as the autoencoder. Most of the gain comes from the application logs, not from
+the neural network. Detailed results are in [`results/report/`](results/report/); to reproduce them, run
+`python report/experiments.py`, which needs the lab data in `data/lab/`.
 
 ## Problems met, and how they were solved
 
@@ -363,6 +373,9 @@ Also open: which licence to use.
 | 9 | [Troubleshooting](docs/09-troubleshooting.md) | Problems met, with fixes |
 | 10 | [Data dictionary](docs/10-data-dictionary.md) | Every file and variable, with rules and edge cases |
 | 11 | [Dataset sheet](docs/11-dataset-sheet.md) | Origin, composition, labels, exclusions, limits, use |
+| Report | [Final report](report/rapport.pdf) | Method, results, comparison, limits (French) |
+| | [Dataset sheet and data dictionary](report/livrables/fiche_dataset.pdf) | Both datasets, every variable (French) |
+| | [AI architecture diagram](report/livrables/architecture_ia.pdf) | Autoencoder and Isolation Forests (French) |
 | Phase 2 | [The Keycloak lab](docs/phase2/README.md) | Architecture, setup, screenshots, results, limits |
 
 ## Authors
@@ -380,6 +393,6 @@ Systems. Mini-project on unsupervised learning (Pr. A. Chhaybi), academic year 2
 | [GAAMOUSSI Fatimazohra](https://github.com/gaamoussifatimazohra) | WP3 Autoencoder | `src/detectors/autoencoder.py`, tuning, explanation and visualisation scripts, `notebooks/03_autoencoder.ipynb`, `results/autoencoder/`; merged from branch `wp3-autoencoder` |
 | [EL-BAKKOURI Mohamed Amine](https://github.com/medAmineElbakk) | WP4 Evaluation | Evaluation pipeline, performance metrics, Isolation Forest comparison, random baseline, error analysis and visualizations; branch `wp4-evaluation`, PR #2. |
 
-Updated on 18 December 2026 from the commit history.
+Updated on 1 January 2027.
 
 Built for education. All users, companies and data are invented.
