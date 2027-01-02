@@ -2,8 +2,9 @@
 
 [Back to the README](../README.md)
 
-Executed in Google Colab on 4 December 2026, seed 1. T1 to T8 date from the normal-sessions step. These tests check the **generator**. No detection
-result exists yet.
+Executed in Google Colab on 4 December 2026, seed 1. T1 to T8 date from the normal-sessions step. These tests check the
+**data part** (generator, profiles, split). Detection results are in [Evaluation](06-evaluation.md), in
+[Results on the lab logs](phase2/04-results.md) and in the [final report](../report/rapport.pdf).
 
 ## Checks
 
@@ -17,7 +18,6 @@ result exists yet.
 | T6 | Refused share between 1% and 3%, habit share between 83% and 87% | Pass |
 | T7 | SOC analysts work nights; office staff mostly in office hours | Pass after a fix, see [Troubleshooting](09-troubleshooting.md) |
 | T8 | off_shift: six hand-written cases, including grace period and midnight | Pass |
-
 | T9 | No unusual session in the training days; planned number of each story per period | Pass |
 | T10 | Mass collection: at least 40 requests and no refusal; careful intruder: no refusal | Pass |
 | T11 | Refused share of loud intruders and curious insiders in the intended ranges | Pass |
